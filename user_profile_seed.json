@@ -1,0 +1,67 @@
+{
+  "user_id": "u001",
+  "training_level": "intermediate_light",
+  "training_experience": "有一定训练基础，熟悉常见健身房器械，但训练安排不系统。",
+  "goals": [
+    "塑形",
+    "体态改善",
+    "减少代偿"
+  ],
+  "preferred_training_parts": [
+    "臀腿",
+    "背薄",
+    "核心",
+    "肩颈",
+    "体态改善"
+  ],
+  "body_limits": [
+    {
+      "issue": "左右不平衡",
+      "description": "训练中左右发力感不均，需要优先控制稳定性。",
+      "constraint_level": "medium"
+    },
+    {
+      "issue": "骨盆前倾",
+      "description": "髋伸和下肢动作需要减少腰部代偿。",
+      "constraint_level": "medium"
+    },
+    {
+      "issue": "左肩胛受限",
+      "description": "拉类和肩部动作需要先做肩胛控制。",
+      "constraint_level": "medium"
+    },
+    {
+      "issue": "颈椎不适",
+      "description": "避免高压力耸肩和颈部紧张。",
+      "constraint_level": "medium"
+    }
+  ],
+  "sensitive_areas": [
+    "颈椎",
+    "腰椎",
+    "肩关节",
+    "髋关节"
+  ],
+  "training_rules": [
+    "有不适先降强度",
+    "充分热身",
+    "组间充分休息"
+  ],
+  "training_bottom_lines": [
+    "动作质量优先于重量",
+    "有不适先降强度",
+    "训练计划需要保留激活和辅助动作"
+  ],
+  "default_session_duration_minutes": 40,
+  "available_equipment": [
+    "史密斯机",
+    "杠铃",
+    "哑铃",
+    "绳索机",
+    "腿举机",
+    "高位下拉",
+    "坐姿划船",
+    "髋外展机"
+  ],
+  "communication_style": "直接、具体、不灌鸡汤，优先给调整建议。"
+}

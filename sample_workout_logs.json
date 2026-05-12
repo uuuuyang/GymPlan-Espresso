@@ -1,0 +1,110 @@
+[
+  {
+    "session_id": "s20260502_001",
+    "user_id": "u001",
+    "date": "2026-05-02",
+    "target_area": "臀腿",
+    "planned_duration_minutes": 40,
+    "actual_duration_minutes": 38,
+    "start_time": "19:30",
+    "session_feedback": "整体完成，但臀推后两组腰有点酸，左侧发力比上次好一点。",
+    "exercise_logs": [
+      {
+        "exercise_id": "glute_activation_single_leg_bridge",
+        "exercise_name": "单腿臀桥",
+        "planned_sets": 2,
+        "actual_sets": 2,
+        "planned_reps": "12/侧",
+        "actual_reps": "12/侧",
+        "planned_weight": "自重",
+        "actual_weight": "自重",
+        "completed": true,
+        "feedback": "左侧比右侧吃力，但能找到发力。",
+        "system_interpretation": "左侧激活不足但有改善。",
+        "next_adjustment": "下次臀腿日继续保留。"
+      },
+      {
+        "exercise_id": "hip_thrust",
+        "exercise_name": "臀推",
+        "planned_sets": 4,
+        "actual_sets": 4,
+        "planned_reps": "10",
+        "actual_reps": "10",
+        "planned_weight": "35kg",
+        "actual_weight": "35kg",
+        "completed": true,
+        "feedback": "前两组正常，后两组腰有点酸，左侧比上次好一点。",
+        "system_interpretation": "可完成但仍有轻微腰部代偿，不适合加重。",
+        "next_adjustment": "下次维持 35kg，继续保留左侧激活，必要时减少最后一组强度。"
+      },
+      {
+        "exercise_id": "leg_press",
+        "exercise_name": "腿举",
+        "planned_sets": 3,
+        "actual_sets": 3,
+        "planned_reps": "12",
+        "actual_reps": "12",
+        "planned_weight": "60kg",
+        "actual_weight": "60kg",
+        "completed": true,
+        "feedback": "正常，没有明显不适。",
+        "system_interpretation": "动作表现稳定。",
+        "next_adjustment": "下次可维持或小幅加重 2.5-5kg。"
+      }
+    ]
+  },
+  {
+    "session_id": "s20260428_001",
+    "user_id": "u001",
+    "date": "2026-04-28",
+    "target_area": "背薄",
+    "planned_duration_minutes": 35,
+    "actual_duration_minutes": 34,
+    "start_time": null,
+    "session_feedback": "高位下拉左侧肩胛有点卡，面拉正常。",
+    "exercise_logs": [
+      {
+        "exercise_id": "scapula_activation_band_pull_apart",
+        "exercise_name": "肩胛激活",
+        "planned_sets": 2,
+        "actual_sets": 2,
+        "planned_reps": "12-15",
+        "actual_reps": "12-15",
+        "planned_weight": "轻阻力弹力带",
+        "actual_weight": "轻阻力弹力带",
+        "completed": true,
+        "feedback": "做完之后肩胛顺一点。",
+        "system_interpretation": "激活有效。",
+        "next_adjustment": "下次背部日继续保留。"
+      },
+      {
+        "exercise_id": "lat_pulldown",
+        "exercise_name": "高位下拉",
+        "planned_sets": 3,
+        "actual_sets": 3,
+        "planned_reps": "10",
+        "actual_reps": "10",
+        "planned_weight": "25kg",
+        "actual_weight": "25kg",
+        "completed": true,
+        "feedback": "左肩胛有点卡，不太想加重。",
+        "system_interpretation": "完成但肩胛受限明显，暂不加重。",
+        "next_adjustment": "下次维持重量，优先肩胛激活。"
+      },
+      {
+        "exercise_id": "face_pull",
+        "exercise_name": "面拉",
+        "planned_sets": 3,
+        "actual_sets": 3,
+        "planned_reps": "15",
+        "actual_reps": "15",
+        "planned_weight": "10kg",
+        "actual_weight": "10kg",
+        "completed": true,
+        "feedback": "正常。",
+        "system_interpretation": "动作表现稳定。",
+        "next_adjustment": "下次可维持或小幅加量。"
+      }
+    ]
+  }
+]

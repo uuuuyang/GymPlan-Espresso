@@ -1,0 +1,4 @@
+.docx_extract/
+.vercel/
+node_modules/
+npm-debug.log*

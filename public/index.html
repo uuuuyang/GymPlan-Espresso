@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>健身计划助手 GymPlan</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <svg class="icon-sprite" aria-hidden="true">
+      <symbol id="icon-user" viewBox="0 0 24 24">
+        <path d="M20 21a8 8 0 0 0-16 0" />
+        <circle cx="12" cy="8" r="4" />
+      </symbol>
+      <symbol id="icon-clipboard-list" viewBox="0 0 24 24">
+        <rect x="8" y="2" width="8" height="4" rx="1" />
+        <path d="M9 4H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2" />
+        <path d="M9 12h6" />
+        <path d="M9 16h6" />
+        <path d="M8 8h.01" />
+      </symbol>
+      <symbol id="icon-message-square" viewBox="0 0 24 24">
+        <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z" />
+        <path d="M8 9h8" />
+        <path d="M8 13h5" />
+      </symbol>
+      <symbol id="icon-history" viewBox="0 0 24 24">
+        <path d="M3 12a9 9 0 1 0 3-6.7" />
+        <path d="M3 3v6h6" />
+        <path d="M12 7v5l3 2" />
+      </symbol>
+      <symbol id="icon-bell" viewBox="0 0 24 24">
+        <path d="M10 21h4" />
+        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+      </symbol>
+      <symbol id="icon-dumbbell" viewBox="0 0 24 24">
+        <path d="M6.5 6.5 17.5 17.5" />
+        <path d="m21 21-3.5-3.5" />
+        <path d="m6.5 6.5-3.5-3.5" />
+        <path d="m18.5 14.5-4 4" />
+        <path d="m9.5 5.5-4 4" />
+        <path d="m14.5 18.5 4-4" />
+        <path d="m5.5 9.5 4-4" />
+      </symbol>
+      <symbol id="icon-alert" viewBox="0 0 24 24">
+        <path d="M12 3 2 21h20z" />
+        <path d="M12 9v5" />
+        <path d="M12 17h.01" />
+      </symbol>
+    </svg>
+    <div class="app-shell">
+      <main class="screen-stack">
+        <section id="profilePage" class="app-page active" aria-labelledby="profileTitle">
+          <header class="page-header">
+            <div class="header-icon"><svg><use href="#icon-user"></use></svg></div>
+            <div>
+              <h1 id="profileTitle">个人训练档案</h1>
+              <p>完善档案，获得更智能的训练计划</p>
+            </div>
+          </header>
+
+          <section class="settings-card level-card">
+            <div class="section-title"><span class="rail rail-primary"></span><h2>训练基础</h2></div>
+            <div id="trainingLevelOptions" class="radio-list"></div>
+          </section>
+
+          <section class="settings-card">
+            <div class="section-title"><span class="rail rail-warning"></span><h2>身体限制</h2></div>
+            <div id="bodyLimitTags" class="tag-cloud"></div>
+            <p id="bodyLimitCount" class="muted"></p>
+          </section>
+
+          <section class="settings-card">
+            <div class="section-title"><span class="rail rail-success"></span><h2>训练目标</h2></div>
+            <div id="goalTags" class="tag-cloud"></div>
+          </section>
+
+          <section class="settings-card">
+            <div class="section-title"><span class="rail rail-info"></span><h2>训练规则</h2></div>
+            <div id="ruleTags" class="tag-cloud"></div>
+          </section>
+
+          <section class="settings-card">
+            <div class="section-title"><span class="rail rail-danger"></span><h2>敏感区域</h2></div>
+            <p class="muted block-copy">这些区域会用于提醒强度控制，不替代医学建议。</p>
+            <div id="sensitiveAreaTags" class="tag-cloud"></div>
+          </section>
+
+          <button id="saveProfileBtn" class="floating-save" type="button">保存档案</button>
+          <p id="profileStatus" class="toast-line"></p>
+        </section>
+
+        <section id="planPage" class="app-page" aria-labelledby="planTitle">
+          <header class="page-header">
+            <div class="header-icon"><svg><use href="#icon-dumbbell"></use></svg></div>
+            <div>
+              <h1 id="planTitle">今日计划</h1>
+              <p>选择你的训练配置</p>
+            </div>
+          </header>
+
+          <section class="settings-card plan-input-card">
+            <div class="form-row">
+              <label>
+                训练部位
+                <select id="targetAreaSelect"></select>
+              </label>
+              <label>
+                训练时长
+                <select id="durationSelect"></select>
+              </label>
+              <label>
+                开始时间
+                <input id="startTimeInput" type="time" step="300" />
+              </label>
+            </div>
+
+            <label class="note-field">
+              补充说明
+              <textarea id="queryInput" rows="4" placeholder="例如：今天状态不错，想多练一会儿..."></textarea>
+            </label>
+
+            <div id="targetQuickTags" class="quick-tags"></div>
+            <div id="errorBox" class="error-box hidden"></div>
+            <button id="generateBtn" class="primary-button" type="button">立即生成计划</button>
+            <p id="parseHint" class="muted"></p>
+          </section>
+
+          <section id="planResult" class="hidden">
+            <div class="overview-card">
+              <div>
+                <span>训练部位</span>
+                <strong id="summaryTarget">-</strong>
+              </div>
+              <div>
+                <span>计划时长</span>
+                <strong id="summaryDuration">-</strong>
+              </div>
+              <div>
+                <span>开始时间</span>
+                <strong id="summaryStart">-</strong>
+              </div>
+            </div>
+
+            <div class="info-strip primary-strip">
+              <span>提醒时间</span>
+              <strong id="summaryReminder">补充开始时间后可设置</strong>
+            </div>
+            <div id="pushStatusStrip" class="info-strip success-strip hidden">
+              <span>推送状态</span>
+              <strong id="pushStatusText">待创建</strong>
+            </div>
+
+            <article class="adjust-card">
+              <div class="section-title"><span class="spark-dot"></span><h2>智能调整说明</h2></div>
+              <p id="planReason"></p>
+            </article>
+
+            <section class="exercise-section">
+              <div class="section-title"><span class="list-dot"></span><h2>动作列表</h2></div>
+              <div id="planItems" class="exercise-list"></div>
+            </section>
+
+            <article class="risk-card">
+              <strong>安全提示</strong>
+              <p id="safetyNotice"></p>
+            </article>
+          </section>
+        </section>
+
+        <section id="feedbackPage" class="app-page" aria-labelledby="feedbackTitle">
+          <header class="page-header compact-header">
+            <button class="back-button" type="button" data-page="planPage">返回</button>
+            <div>
+              <h1 id="feedbackTitle">训练反馈</h1>
+              <p>记录本次完成情况，下一次会自动调整</p>
+            </div>
+          </header>
+
+          <div id="feedbackEmptyState" class="empty-state">
+            <p>还没有生成今日计划。</p>
+            <button class="primary-button page-jump" type="button" data-page="planPage">去生成计划</button>
+          </div>
+
+          <section id="feedbackContent" class="hidden">
+            <article class="settings-card">
+              <div class="two-stat">
+                <div><span>训练部位</span><strong id="feedbackTarget">-</strong></div>
+                <div><span>动作数量</span><strong id="feedbackCount">-</strong></div>
+              </div>
+              <label>
+                实际训练时长（分钟）
+                <input id="actualDurationInput" type="number" min="1" />
+              </label>
+              <label>
+                整体反馈
+                <textarea id="overallFeedbackInput" rows="3" placeholder="例如：发力感很好，最后两组有点吃力..."></textarea>
+              </label>
+            </article>
+
+            <div id="feedbackItems" class="feedback-list"></div>
+            <button id="saveFeedbackBtn" class="primary-button" type="button">提交反馈</button>
+            <p id="feedbackStatus" class="toast-line"></p>
+          </section>
+        </section>
+
+        <section id="historyPage" class="app-page" aria-labelledby="historyTitle">
+          <header class="page-header">
+            <div class="header-icon accent-icon"><svg><use href="#icon-history"></use></svg></div>
+            <div>
+              <h1 id="historyTitle">训练历史</h1>
+              <p>查看过往训练记录和智能调整建议</p>
+            </div>
+          </header>
+
+          <div id="historyFilterTags" class="filter-row"></div>
+          <section id="historyStats" class="history-stats hidden"></section>
+          <section id="exerciseAnalysis" class="analysis-list"></section>
+          <section id="historyList" class="history-list"></section>
+        </section>
+
+        <section id="reminderPage" class="app-page" aria-labelledby="reminderTitle">
+          <header class="page-header">
+            <div class="header-icon"><svg><use href="#icon-bell"></use></svg></div>
+            <div>
+              <h1 id="reminderTitle">提醒设置</h1>
+              <p>配置训练前提醒，不再错过每次训练</p>
+            </div>
+          </header>
+
+          <section id="todayReminderCard" class="settings-card"></section>
+
+          <section class="settings-card">
+            <div class="toggle-row">
+              <div>
+                <h2>训练前提醒</h2>
+                <p class="muted">默认提前 30 分钟提醒</p>
+              </div>
+              <button id="reminderToggle" class="switch is-on" type="button" aria-label="切换提醒"><span></span></button>
+            </div>
+
+            <div id="channelCards" class="channel-grid"></div>
+
+            <div id="barkConfigPanel" class="bark-panel">
+              <label>
+                Bark URL
+                <input id="barkUrlInput" type="url" placeholder="https://api.day.app/你的key/" />
+              </label>
+              <button id="saveBarkBtn" class="secondary-button" type="button">保存 Bark URL</button>
+              <p id="barkStatus" class="toast-line"></p>
+            </div>
+
+            <div class="explain-box">
+              Bark 是 iOS 推送工具。未配置 URL 时，本 Demo 会按“模拟已创建提醒”展示完整流程。
+            </div>
+
+            <button id="createReminderBtn" class="primary-button" type="button">创建今日提醒</button>
+            <p id="reminderStatus" class="toast-line"></p>
+          </section>
+
+          <section id="reminderHistory" class="reminder-history"></section>
+        </section>
+      </main>
+
+      <nav class="bottom-tabs" aria-label="主导航">
+        <button class="tab-button active" type="button" data-page="profilePage"><span><svg><use href="#icon-user"></use></svg></span>档案</button>
+        <button class="tab-button" type="button" data-page="planPage"><span><svg><use href="#icon-clipboard-list"></use></svg></span>计划</button>
+        <button class="tab-button" type="button" data-page="feedbackPage"><span><svg><use href="#icon-message-square"></use></svg></span>反馈</button>
+        <button class="tab-button" type="button" data-page="historyPage"><span><svg><use href="#icon-history"></use></svg></span>历史</button>
+        <button class="tab-button" type="button" data-page="reminderPage"><span><svg><use href="#icon-bell"></use></svg></span>提醒</button>
+      </nav>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

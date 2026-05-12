@@ -1,0 +1,58 @@
+[
+  {
+    "rule_id": "progress_if_stable",
+    "condition": {
+      "completed_all_sets": true,
+      "feedback_contains": ["正常", "偏轻", "稳定"],
+      "negative_feedback_absent": ["痛", "麻", "刺痛", "腰酸", "颈部紧张", "代偿"]
+    },
+    "action": {
+      "next_weight_adjustment": "+2.5kg_to_5kg",
+      "next_plan_note": "上次完成稳定，可小幅加重。"
+    }
+  },
+  {
+    "rule_id": "maintain_if_minor_compensation",
+    "condition": {
+      "completed_all_sets": true,
+      "feedback_contains": ["轻微腰酸", "左边弱", "发力不均", "有点代偿"]
+    },
+    "action": {
+      "next_weight_adjustment": "maintain",
+      "add_support_exercise": true,
+      "next_plan_note": "上次存在轻微代偿，暂不加重，增加辅助激活。"
+    }
+  },
+  {
+    "rule_id": "reduce_if_too_heavy",
+    "condition": {
+      "feedback_contains": ["太重", "做不完", "动作变形", "后面撑不住"]
+    },
+    "action": {
+      "next_weight_adjustment": "-10%_to_-15%",
+      "reduce_sets_optional": true,
+      "next_plan_note": "上次强度偏高，下次降低重量或减少一组。"
+    }
+  },
+  {
+    "rule_id": "replace_if_repeated_discomfort",
+    "condition": {
+      "same_exercise_discomfort_count_recent": 2
+    },
+    "action": {
+      "replace_with_alternative": true,
+      "next_plan_note": "该动作连续两次出现不适，下次建议替换为更稳定动作。"
+    }
+  },
+  {
+    "rule_id": "stop_if_red_flag",
+    "condition": {
+      "feedback_contains": ["刺痛", "麻", "放射痛", "越来越痛", "明显疼痛"]
+    },
+    "action": {
+      "stop_exercise": true,
+      "medical_disclaimer": true,
+      "next_plan_note": "出现高风险反馈，停止该动作，并建议咨询专业人士。"
+    }
+  }
+]
